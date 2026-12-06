@@ -1,26 +1,58 @@
-![Lucas Giménez — developer in Corrientes, Argentina. A blue and gold code editor lists my three featured projects.](assets/profile-banner.png)
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="./assets/skills-banner.png">
+  <img src="./assets/skills-banner.gif" alt="Lucas Giménez, software developer in Corrientes, Argentina. A JavaScript editor types a skills array containing Node.js, SQL and Java.">
+</picture>
 
-I'm Lucas, a developer from Corrientes, Argentina. I study programming at UTN and build for the things I care about outside class. Basketball gave me a reason to dig into sports data. A wedding got me thinking about how an envelope should feel when you open it on a phone. The blue and gold come from Boca Juniors.
+# Lucas Benjamín Giménez
 
-## Selected work
+I'm a software developer from Corrientes, Argentina, with a University Technical Degree in Programming from Universidad Tecnológica Nacional (UTN). **Node.js is where I feel most at home.** I like working through what happens after someone presses Save, from validating the request to deciding which rows belong in a SQL transaction.
 
-### TableroBasquet
+## What I do well
 
-Who played for both clubs? That question became one of the daily games on my site for Argentina’s National Basketball League. Fans can follow tonight’s fixtures, check the standings, or use what they remember about old rosters to fill in a grid.
+| Area | How I work |
+| --- | --- |
+| **Backend development** | I write asynchronous JavaScript in Node.js. I keep validation close to the input and handle errors where I can give the caller a useful response. |
+| **Relational databases** | I model relationships with keys and constraints, write joins in PostgreSQL and MySQL, and use transactions when several changes need to succeed together. |
+| **Object-oriented programming** | In Java and C#, I use classes to keep rules beside the data they protect. I like being able to tell from a method’s name what it changes. |
+| **Web interfaces** | I use TypeScript, React and Next.js to connect an interface to its data. I pay attention to the loading, empty and error states a user actually sees. |
 
-`Next.js` · `Python` · `Supabase`  
-[Explore TableroBasquet ↗](https://tablerobasquet.net/)
+<details>
+<summary><strong>Inside my toolkit</strong></summary>
 
-### Antonella & José
+- **Languages** · JavaScript, TypeScript, SQL, Java, C#, Python, PHP
+- **Runtime and frameworks** · Node.js, Next.js, Astro, .NET
+- **Data stores** · PostgreSQL, MySQL, MongoDB, Firebase Realtime Database
+- **Tools and practices** · Git, GitHub, Vitest, AI-assisted development
 
-I built Antonella and José a wedding invitation that starts with a little green envelope. Guests tap it open, choose whether to play the music, and RSVP through WhatsApp. My favorite part was getting the paper flap and the photo to move together on a small screen.
+</details>
 
-`HTML` · `CSS` · `JavaScript`  
-[Open the invitation ↗](https://invitacion-anto-y-jose.vercel.app/) · [Read the source](https://github.com/gimenezl/InvitacionAntoYJose)
+<details>
+<summary><strong>A small Node.js + SQL example</strong></summary>
 
-### PortfolioCami
+When I fetch a page of records, I want a predictable order even when two rows share a timestamp. Here the ID breaks the tie, and the query takes its values as parameters.
 
-I'm building a portfolio for Camila Gimenez, a filmmaker and video editor. Her concert footage and dance projects sit side by side in a moving strip. Each frame opens the story behind the shoot and shows what she did on it.
+~~~js
+async function recentOrders(db, customerId) {
+  const { rows } = await db.query(
+    `SELECT id, created_at, total
+       FROM orders
+      WHERE customer_id = $1
+      ORDER BY created_at DESC, id DESC
+      LIMIT $2`,
+    [customerId, 10]
+  );
 
-`Astro` · `GSAP` · `Lenis`  
-[Explore Camila’s portfolio ↗](https://portfoliocami-five.vercel.app/)
+  return rows;
+}
+~~~
+
+</details>
+
+## GitHub at a glance
+
+![Primary languages across eight public repositories on December 6, 2026. CSS in three, C sharp in two, JavaScript in two, and TypeScript in one.](./assets/language-mix.png)
+
+Each repository counts once, using GitHub’s primary language label. This snapshot covers my public, non-fork repositories with an identified language. [Browse my repositories ↗](https://github.com/gimenezl?tab=repositories)
+
+**Languages I speak** · Spanish (native), English (advanced), Portuguese (basic)  
+**Get in touch** · [Email me](mailto:lucasbgimenez123@gmail.com)
